@@ -14,7 +14,7 @@ A screenshot and screen recording tool for the COSMIC desktop environment with a
 > | Branch | What it does |
 > |---|---|
 > | [`fix/portal-restart-without-systemd`](https://github.com/ilikehamradio/snappea/tree/fix/portal-restart-without-systemd) | Restarts `xdg-desktop-portal` without `systemctl`, so **Default screenshot app** takes effect on non-systemd distros (e.g. Artix with dinit) |
-> | `main` only | Further non-systemd support: tries `systemctl` only when systemd is running, adds OpenRC user services, handles supervisors (runit, s6, dinit, turnstile) that respawn the portal instantly, and adds `just restart-portal` for any init (systemd, dinit, OpenRC, runit, s6, sysvinit) |
+> | [`fix/portal-restart-any-init`](https://github.com/ilikehamradio/snappea/tree/fix/portal-restart-any-init) (builds on the branch above) | Further non-systemd support: tries `systemctl` only when systemd is running, adds OpenRC user services, handles supervisors (runit, s6, dinit, turnstile) that respawn the portal instantly, and adds `just restart-portal` for any init (systemd, dinit, OpenRC, runit, s6, sysvinit) |
 > | [`feat/copy-and-save-as-shortcuts`](https://github.com/ilikehamradio/snappea/tree/feat/copy-and-save-as-shortcuts) | **Ctrl+C** copies the screenshot, **Ctrl+S** opens Save As |
 > | [`annotate-by-default`](https://github.com/ilikehamradio/snappea/tree/annotate-by-default) | Settings toggle **Open annotation tools**: the annotate row is shown, with no tool selected, as soon as a screenshot target is chosen. On by default in this fork's `main`, off on the branch. |
 >
