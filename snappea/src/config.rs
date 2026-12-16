@@ -428,7 +428,7 @@ const fn default_recognize_qr_codes() -> bool {
 }
 
 const fn default_annotate_by_default() -> bool {
-    false
+    true
 }
 
 const fn default_video_region_border() -> bool {
