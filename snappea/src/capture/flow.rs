@@ -515,25 +515,14 @@ pub fn remember_capture(mode: crate::config::CaptureMode, choice: &Choice) {
     });
 }
 
-/// Start where the last capture left off: the same mode, and the same target
-/// when it still fits the current screens.
+/// Start where the last capture left off: the same mode, and the same screen
+/// (or all screens). A region is never restored: the last one is rarely the
+/// next one, and a stale rectangle has to be cleared before drawing a new one.
 fn restore_last_capture(app: &App, capture: &mut Capture) {
     let config = Config::load();
     let video = config.last_mode == crate::config::CaptureMode::Video;
     capture.ui.is_video_mode = video;
-    let screen = app
-        .outputs
-        .iter()
-        .map(crate::app::OutputState::rect)
-        .reduce(Rect::union);
     match config.last_target {
-        crate::config::LastTarget::Region(region) => {
-            if let Some(fit) = screen.and_then(|s| s.intersect(region))
-                && fit.dimensions().is_some()
-            {
-                capture.selection.choice = Choice::Rectangle(fit, DragState::default());
-            }
-        }
         crate::config::LastTarget::Output(name) => {
             if let Some(index) = app.outputs.iter().position(|o| o.name == name) {
                 capture.selection.choice = Choice::Output(Some(name));
@@ -545,7 +534,9 @@ fn restore_last_capture(app: &App, capture: &mut Capture) {
         crate::config::LastTarget::AllScreens if !video => {
             capture.selection.choice = Choice::AllScreens;
         }
-        crate::config::LastTarget::AllScreens | crate::config::LastTarget::None => {}
+        crate::config::LastTarget::Region(_)
+        | crate::config::LastTarget::AllScreens
+        | crate::config::LastTarget::None => {}
     }
     // Open with the toolbar sections already settled instead of animating them in.
     capture.ui.toolbar_anim = crate::capture::ToolbarAnim::settled(
