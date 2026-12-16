@@ -6,9 +6,18 @@
 
 A screenshot and screen recording tool for the COSMIC desktop environment with annotation capabilities.
 
-
-
-
+> [!NOTE]
+> **This is a fork** of [hojjatabdollahi/snappea](https://github.com/hojjatabdollahi/snappea). For the official project, packages and support, go there.
+>
+> This fork's `main` is upstream's code plus the changes below. Each one also lives on its own branch, based on upstream, ready to be submitted upstream as a pull request:
+>
+> | Branch | What it does |
+> |---|---|
+> | [`fix/portal-restart-without-systemd`](https://github.com/ilikehamradio/snappea/tree/fix/portal-restart-without-systemd) | Restarts `xdg-desktop-portal` without `systemctl`, so **Default screenshot app** takes effect on non-systemd distros (e.g. Artix with dinit) |
+> | [`feat/copy-and-save-as-shortcuts`](https://github.com/ilikehamradio/snappea/tree/feat/copy-and-save-as-shortcuts) | **Ctrl+C** copies the screenshot, **Ctrl+S** opens Save As |
+> | [`annotate-by-default`](https://github.com/ilikehamradio/snappea/tree/annotate-by-default) | Settings toggle **Open annotation tools**: the annotate row is shown, with no tool selected, as soon as a screenshot target is chosen. On by default in this fork's `main`, off on the branch. |
+>
+> These changes are **not** in any packaged build (Cloudsmith, COPR, etc.); those are built from upstream. To get them, build this fork's `main` from source as below.
 
 Screenshot Demo
 
@@ -42,54 +51,21 @@ Disclaimer: This project is based on xdg-desktop-portal-cosmic with added featur
 
 ## Installation
 
-### From the Cloudsmith Debian Repository (recommended)
+Packaged builds (Debian/Ubuntu via Cloudsmith, Fedora via COPR) are upstream SnapPea without this fork's changes; see the [upstream README](https://github.com/hojjatabdollahi/snappea#installation) for those.
 
-[![Cloudsmith](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.cloudsmith.io%2Fv1%2Fpackages%2Fcosmetics%2Fsnappea%2F%3Fpage%3D1%26page_size%3D1%26sort%3D-version&query=%24%5B0%5D.version&label=cloudsmith&logo=cloudsmith&color=blue)](https://cloudsmith.io/~cosmetics/repos/snappea/packages/) <img alt="Static Badge" src="https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=flat-square&link=https%3A%2F%2Fcloudsmith.com"> </img>
+### From Source (with this fork's changes)
 
-SnapPea repository hosting is graciously provided by [Cloudsmith](https://cloudsmith.com).
-
-For Ubuntu/Pop!_OS 24.04 (Noble) and 26.04 (Resolute):
+Build and install with [just](https://github.com/casey/just). This merges both branches onto upstream `main`; once upstream merges a PR, its branch is no longer needed.
 
 ```sh
-# Add the Cloudsmith repository
-curl -1sLf 'https://dl.cloudsmith.io/public/cosmetics/snappea/setup.deb.sh' | sudo -E bash
-
-# Install SnapPea
-sudo apt install snappea
-```
-
-Packages are built automatically on every release and include the binary and desktop entry.
-
-### From Fedora COPR
-
-[![Copr](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcopr.fedorainfracloud.org%2Fapi_3%2Fpackage%3Fownername%3Dkordus%26projectname%3Dcosmic-apps%26packagename%3Dsnappea%26with_latest_build%3DTrue&query=%24.builds.latest.source_package.version&label=copr&logo=fedora&color=blue)](https://copr.fedorainfracloud.org/coprs/kordus/cosmic-apps/package/snappea/)
-
-COPR packages are maintained by [@lorduskordus](https://github.com/lorduskordus).
-
-**Traditional Fedora:**
-
-```sh
-sudo dnf copr enable kordus/cosmic-apps
-sudo dnf install snappea
-```
-
-**Fedora Atomic:**
-
-```sh
-sudo wget \
-    https://copr.fedorainfracloud.org/coprs/kordus/cosmic-apps/repo/fedora/kordus-cosmic-apps.repo \
-    -O /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:kordus:cosmic-apps.repo
-rpm-ostree install snappea
-```
-
-### From Source
-
-Build and install with [just](https://github.com/casey/just):
-
-```sh
+git clone https://github.com/ilikehamradio/snappea.git
+cd snappea
+git -c user.name=build -c user.email=build@localhost merge --no-edit \
+  origin/fix/portal-restart-without-systemd origin/feat/copy-and-save-as-shortcuts
 just && sudo just install
 ```
 
+On Artix with COSMIC, [ArtixCosmicDinitScripts.sh](https://github.com/ilikehamradio/Artix-Linux-Dinit-Scripts/blob/master/ArtixCosmicDinitScripts.sh) does this automatically and skips any branch upstream has already merged.
 
 **Setting up a custom keyboard shortcut:**
 
@@ -126,11 +102,13 @@ sudo apt install tesseract-ocr
 # Fedora
 sudo dnf install tesseract
 
+# Arch / Artix
+sudo pacman -S tesseract tesseract-data-eng
 ```
 
 ### Uninstalling
 
-Remove snappea as the default screenshot tool and run `sudo apt remove snappea` or `sudo just uninstall` if you installed it from source.
+Turn off **Default screenshot app** in SnapPea's settings, then run `sudo just uninstall` from the source folder.
 
 The uninstall command will warn you if `~/.config/xdg-desktop-portal/cosmic-portals.conf` still contains SnapPea configuration.
 
