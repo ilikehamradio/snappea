@@ -9,7 +9,7 @@ A screenshot and screen recording tool for the COSMIC desktop environment with a
 > [!NOTE]
 > **This is a fork** of [hojjatabdollahi/snappea](https://github.com/hojjatabdollahi/snappea). For the official project, packages and support, go there.
 >
-> This fork's `main` is upstream's code plus the changes below. Each one also lives on its own branch, based on upstream, ready to be submitted upstream as a pull request:
+> This fork's `master` is upstream's code plus the changes below. Each one also lives on its own branch, based on upstream, ready to be submitted upstream as a pull request:
 >
 > | Branch | What it does |
 > |---|---|
@@ -18,7 +18,7 @@ A screenshot and screen recording tool for the COSMIC desktop environment with a
 > | [`feat/copy-and-save-as-shortcuts`](https://github.com/ilikehamradio/snappea/tree/feat/copy-and-save-as-shortcuts) | **Ctrl+C** copies the screenshot, **Ctrl+S** opens Save As |
 > | [`annotate-by-default`](https://github.com/ilikehamradio/snappea/tree/annotate-by-default) | Settings toggle **Open annotation tools**: the annotate row is shown, with no tool selected, as soon as a screenshot target is chosen. On by default in this fork's `main`, off on the branch. |
 >
-> These changes are **not** in any packaged build (Cloudsmith, COPR, etc.); those are built from upstream. To get them, build this fork's `main` from source as below.
+> These changes are **not** in any packaged build (Cloudsmith, COPR, etc.); those are built from upstream. To get them, build this fork's `master` from source as below.
 
 Screenshot Demo
 
